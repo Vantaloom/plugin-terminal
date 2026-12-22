@@ -4,6 +4,7 @@ export const MESSAGES = {
   zh: {
     "settings.environment": "启动与环境变量",
     "title": "终端",
+    "key.open": "在右侧新建终端标签",
     "shells.failed": "读不到终端类型",
     "action.retry": "重试",
     "keywords": "shell 命令 computer terminal powershell",
@@ -83,6 +84,7 @@ export const MESSAGES = {
   en: {
     "settings.environment": "Launch and environment",
     "title": "Terminal",
+    "key.open": "Open new terminal tab",
     "shells.failed": "Couldn't load shells",
     "action.retry": "Retry",
     "keywords": "shell command computer terminal powershell",

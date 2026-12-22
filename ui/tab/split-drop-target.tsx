@@ -9,15 +9,8 @@ import type { Context } from "@vantaloom/workbench-kernel"
 import { cn } from "@vantaloom/ui/lib/utils"
 import type { DropTargetEntry } from "@vantaloom/plugin-sdk/plugins/drag-drop/extension-points"
 import { t } from "@vantaloom/plugin-sdk/shared/i18n"
-import {
-  computeQuadrantSplitSide,
-  computeSplitPreviewRect,
-  isPointInRect,
-  measureMatchedStageRadii,
-  type RectBox,
-  type SplitSide,
-  toRectBox,
-} from "@vantaloom/plugin-sdk/shared/workbench-drag"
+import { isPointInRect, measureMatchedStageRadii, type RectBox, toRectBox } from "@vantaloom/plugin-sdk/shared/workbench-drag"
+import { computeQuadrantSplitSide, computeSplitPreviewRect, type SplitSide } from "../split-tree"
 
 import {
   TERMINAL_EVENTS,

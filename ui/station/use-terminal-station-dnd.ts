@@ -7,7 +7,7 @@ import { type TerminalSession, terminalName, useTerminalSessions } from "../sess
 import {
   collectFolderSubtreeIds,
   computeReorderedSortOrders,
-} from "@vantaloom/plugin-sdk/shared/workbench-drag"
+} from "@vantaloom/plugin-sdk/plugins/drag-drop/api"
 
 import {
   addToSplit,

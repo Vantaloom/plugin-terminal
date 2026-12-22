@@ -17,7 +17,7 @@ import { folderTreeDropTarget } from "@vantaloom/plugin-sdk/plugins/drag-drop/ap
 import { DROP_TARGETS } from "@vantaloom/plugin-sdk/plugins/drag-drop/extension-points"
 import { SHELL_SLOTS, STAGE_VIEWS, type StageViewEntry } from "@vantaloom/plugin-sdk/plugins/shell/extension-points"
 import { registerMessages, t } from "@vantaloom/plugin-sdk/shared/i18n"
-import { RailTerminalGlyph } from "@vantaloom/plugin-sdk/shared/sidebar-icons"
+import { RailTerminalGlyph } from "./rail-glyph"
 
 import { askDeleteTerminals, closeTerminalStationDialogs, TerminalStationDialogs } from "./conversation-dialogs"
 import { conversationTerminalsDeleteGuard } from "./delete-guard"

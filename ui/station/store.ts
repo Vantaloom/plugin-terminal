@@ -8,12 +8,12 @@ import {
   listSplitSessionIds,
   pruneSplitTree,
   removeSessionsFromTree,
+  type SplitSide,
   type SplitTreeNode,
   splitTreeAtLeaf,
   swapAdjacentSplitLeaves,
   updateSplitBranchRatio,
 } from "../split-tree"
-import type { SplitSide } from "@vantaloom/plugin-sdk/shared/workbench-drag"
 
 import {
   decodeTerminalOrg,

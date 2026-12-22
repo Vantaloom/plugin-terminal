@@ -1,8 +1,8 @@
 // 二维递归分屏树（纯数据结构与几何变换函数，无任何 plugins/* 依赖，零模块级单例状态）。
 
-import type { SplitSide } from "@vantaloom/plugin-sdk/shared/workbench-drag"
+import type { RectBox } from "@vantaloom/plugin-sdk/shared/workbench-drag"
 
-export type { SplitSide }
+export type SplitSide = "left" | "right" | "top" | "bottom"
 export type SplitDirection = "row" | "col"
 
 export type SplitTreeNode =
@@ -218,4 +218,61 @@ export function swapAdjacentSplitLeaves(
     return { ...n, first: swap(n.first), second: swap(n.second) }
   }
   return swap(node)
+}
+
+/** 按对角线四分区判定指针落在矩形的左 / 右 / 上 / 下哪一侧。 */
+export function computeQuadrantSplitSide(
+  clientX: number,
+  clientY: number,
+  paneRect: RectBox
+): SplitSide {
+  const nx = Math.min(1, Math.max(0, (clientX - paneRect.left) / Math.max(1, paneRect.width)))
+  const ny = Math.min(1, Math.max(0, (clientY - paneRect.top) / Math.max(1, paneRect.height)))
+  const dLeft = nx
+  const dRight = 1 - nx
+  const dTop = ny
+  const dBottom = 1 - ny
+  const min = Math.min(dLeft, dRight, dTop, dBottom)
+  if (min === dLeft) return "left"
+  if (min === dRight) return "right"
+  if (min === dTop) return "top"
+  return "bottom"
+}
+
+/** 计算矩形在给定分屏方向上的半幅预览框几何矩形。 */
+export function computeSplitPreviewRect(paneRect: RectBox, side: SplitSide): RectBox {
+  switch (side) {
+    case "left":
+      return {
+        left: paneRect.left,
+        top: paneRect.top,
+        width: Math.round(paneRect.width / 2),
+        height: paneRect.height,
+      }
+    case "right": {
+      const half = Math.round(paneRect.width / 2)
+      return {
+        left: paneRect.left + (paneRect.width - half),
+        top: paneRect.top,
+        width: half,
+        height: paneRect.height,
+      }
+    }
+    case "top":
+      return {
+        left: paneRect.left,
+        top: paneRect.top,
+        width: paneRect.width,
+        height: Math.round(paneRect.height / 2),
+      }
+    case "bottom": {
+      const half = Math.round(paneRect.height / 2)
+      return {
+        left: paneRect.left,
+        top: paneRect.top + (paneRect.height - half),
+        width: paneRect.width,
+        height: half,
+      }
+    }
+  }
 }

@@ -1,6 +1,6 @@
 // 终端插件（builtin.tab-terminal）扩展点：终端分屏拖拽宿主/窗格 DOM 属性、分屏投递事件与拖拽载荷扩展。
 
-import type { SplitSide } from "@vantaloom/plugin-sdk/shared/workbench-drag"
+import type { SplitSide } from "../split-tree"
 
 export const TERMINAL_HOST_DROP_ATTR = "data-vtl-drop-terminal-host"
 export const TERMINAL_PANE_DROP_ATTR = "data-vtl-drop-terminal-pane"

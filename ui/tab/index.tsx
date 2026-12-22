@@ -38,6 +38,8 @@ export function apply(ctx: Context): void {
   ctx.ui.contribute(DROP_TARGETS, terminalSplitDropTarget(ctx))
   ctx.ui.contribute<KeybindingEntry>(KEYBINDINGS, {
     id: "terminal.open",
+    order: 70,
+    label: () => t(NS, "key.open"),
     keys: "Ctrl/⌘+`",
     when: () => Boolean(ctx.tabs.getFocusedGroup()),
     run: () => {

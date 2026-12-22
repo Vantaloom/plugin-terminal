@@ -3,6 +3,8 @@ import test from "node:test"
 
 import {
   buildRowSplitTree,
+  computeQuadrantSplitSide,
+  computeSplitPreviewRect,
   listSplitSessionIds,
   removeSessionsFromTree,
   splitTreeAtLeaf,
@@ -43,4 +45,25 @@ test("removeSessionsFromTree, swapAdjacentSplitLeaves, and updateSplitBranchRati
 
   const collapsed = removeSessionsFromTree(tree, new Set(["t-1", "t-3"]))
   assert.deepEqual(collapsed, { kind: "leaf", sessionId: "t-2" })
+})
+
+test("computeQuadrantSplitSide & computeSplitPreviewRect: maps pointer quadrant to exact half-pane drop zone", () => {
+  const pane = { left: 200, top: 100, width: 400, height: 300 }
+  assert.equal(computeQuadrantSplitSide(220, 250, pane), "left")
+  assert.equal(computeQuadrantSplitSide(580, 250, pane), "right")
+  assert.equal(computeQuadrantSplitSide(400, 115, pane), "top")
+  assert.equal(computeQuadrantSplitSide(400, 385, pane), "bottom")
+
+  assert.deepEqual(computeSplitPreviewRect(pane, "right"), {
+    left: 400,
+    top: 100,
+    width: 200,
+    height: 300,
+  })
+  assert.deepEqual(computeSplitPreviewRect(pane, "bottom"), {
+    left: 200,
+    top: 250,
+    width: 400,
+    height: 150,
+  })
 })
