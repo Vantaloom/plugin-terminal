@@ -36,7 +36,7 @@ import { compareText } from "@vantaloom/plugin-sdk/shared/collate"
 import { EmptyState } from "@vantaloom/plugin-sdk/shared/empty-state"
 import { useT } from "@vantaloom/plugin-sdk/shared/i18n"
 import { MENU_CONTENT_CLASS } from "@vantaloom/plugin-sdk/shared/menu"
-import { fileTokenRaw } from "@vantaloom/plugin-sdk/shared/prompt-tokens"
+import { fileTokenRaw } from "@vantaloom/plugin-sdk/plugins/composer/prompt-tokens"
 import { collectFolderSubtreeIds } from "@vantaloom/plugin-sdk/shared/workbench-drag"
 
 import { NS } from "./i18n"

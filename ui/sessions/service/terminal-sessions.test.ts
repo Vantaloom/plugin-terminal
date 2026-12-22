@@ -18,7 +18,7 @@ test("joinRootAndRelDir: uses OS/path-aware separators instead of hardcoded back
   assert.equal(joinRootAndRelDir("/Users/alice/project", "packages/core"), "/Users/alice/project/packages/core")
   assert.equal(joinRootAndRelDir("/", "var/log"), "/var/log")
   assert.equal(joinRootAndRelDir("D:\\Projects\\Vantaloom", "apps/workbench"), "D:\\Projects\\Vantaloom\\apps\\workbench")
-  assert.equal(joinRootAndRelDir("C:\\", "Users\\Allay"), "C:\\Users\\Allay")
+  assert.equal(joinRootAndRelDir("C:\\", "Users\\dev"), "C:\\Users\\dev")
 })
 
 test("TerminalStreamBuffer: prunes server-deleted sessions on applySnapshot and sets screenLoaded only after getTerminalScreen succeeds", async () => {
