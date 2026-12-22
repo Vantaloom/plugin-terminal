@@ -1,0 +1,43 @@
+{
+  "id": "builtin.terminal-sessions",
+  "name": "终端",
+  "version": "3.2.0",
+  "api": "1.1",
+  "publisher": "Vantaloom",
+  "official": true,
+  "category": "workspace",
+  "summary": "在左栏和右侧标签页里开终端",
+  "description": "在左栏和右侧标签页里开终端，可以分屏。关掉窗口或更新时终端继续运行。智能体在这里运行命令，也能操作分给它的终端。",
+  "permissions": [
+    "filesystem",
+    "network",
+    "process"
+  ],
+  "hasSettings": true,
+  "locked": false,
+  "defaultEnabled": true,
+  "grants": [
+    "run-snapshots",
+    "daemon"
+  ],
+  "wakeOnBoot": true,
+  "routes": [
+    "/vantaloom.pty.v1.TerminalSessionsService/",
+    "/vantaloom.pty.v1.TerminalPreferencesService/",
+    "/vantaloom.plugins.agent_processes.v1.AgentProcessService/"
+  ],
+  "provides": [
+    "terminalSessions",
+    "harness.capability.terminal",
+    "resources.processes.terminal"
+  ],
+  "optionalInject": [
+    "acp-host",
+    "session.file-history",
+    "network.proxy"
+  ],
+  "frontend": {
+    "entry": "web/index.mjs",
+    "css": "web/style.css"
+  }
+}

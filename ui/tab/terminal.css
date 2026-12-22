@@ -1,0 +1,32 @@
+/* 终端的 ANSI 16 色：从旧版 packages/ui/src/styles/globals.css 原样搬来（共享的 xterm 组件 createTerminalTheme 读这些变量）。
+   浅色用旧版 :root 那一套；深色用旧版深色果冻那一套（按深底校过可读性：blue 从 #0075ff 提到 #3993fe）。
+   黑 / 白、背景、前景、选区跟着界面的 --foreground / --background / --muted-foreground 走，不在这里写。 */
+:root {
+  --terminal-red: #bf616a;
+  --terminal-green: #5e8c61;
+  --terminal-yellow: #b06f3c;
+  --terminal-blue: #5e81ac;
+  --terminal-magenta: #b48ead;
+  --terminal-cyan: #4c8da8;
+  --terminal-bright-red: #d06f79;
+  --terminal-bright-green: #6b9a70;
+  --terminal-bright-yellow: #c2824b;
+  --terminal-bright-blue: #6f91ba;
+  --terminal-bright-magenta: #c19ac0;
+  --terminal-bright-cyan: #5aa0b8;
+}
+
+.dark {
+  --terminal-red: #ff5c74;
+  --terminal-green: #2ecf8e;
+  --terminal-yellow: #ffb547;
+  --terminal-blue: #3993fe;
+  --terminal-magenta: #9f7aea;
+  --terminal-cyan: #21d4fd;
+  --terminal-bright-red: #ff8296;
+  --terminal-bright-green: #4be8a0;
+  --terminal-bright-yellow: #ffcd75;
+  --terminal-bright-blue: #6fb3ff;
+  --terminal-bright-magenta: #bfa0ff;
+  --terminal-bright-cyan: #72e7ff;
+}
