@@ -20,7 +20,6 @@ export function apply(ctx: Context): void {
   new TerminalSessionsServiceImpl(ctx)
   const page: SettingsPageEntry = {
     id: "terminal-sessions",
-    settingsFor: ["builtin.terminal-station", "builtin.tab-terminal", "builtin.terminal-sessions"],
     group: "extensions", order: 65, mode: "scroll", scope: "machine",
     label: t(NS, "preferences"), icon: SquareTerminalIcon,
     render: () => createElement(TerminalSettings),
