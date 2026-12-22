@@ -13,6 +13,9 @@
     "network",
     "process"
   ],
+  "requires": {
+    "official.files": "3.3.0"
+  },
   "hasSettings": true,
   "locked": false,
   "defaultEnabled": true,
