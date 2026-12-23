@@ -62,10 +62,10 @@ function SettingsBody({ nodeId }: { nodeId: string }) {
     }
   }
   return (
-    <fieldset disabled={busy} className="flex flex-col gap-4">
+    <div className="flex flex-col gap-4">
       <div className="flex items-center justify-between gap-2">
         <span>{_t("shell.default")}</span>
-        <OptionSelect aria-label={_t("shell.default")} value={s.shellId || "__auto__"}
+        <OptionSelect aria-label={_t("shell.default")} value={s.shellId || "__auto__"} disabled={busy}
           onValueChange={(v) => patch({ shellId: v === "__auto__" ? "" : v })}
           options={[{ value: "__auto__", label: _t("shell.default") },
             ...shells.map((sh) => ({ value: sh.id, label: sh.label })),
@@ -73,37 +73,37 @@ function SettingsBody({ nodeId }: { nodeId: string }) {
       </div>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span>{_t("proxy")}</span>
-        <OptionSelect aria-label={_t("proxy")} value={s.proxyId === "inherit" ? "inherit" : "custom"}
+        <OptionSelect aria-label={_t("proxy")} value={s.proxyId === "inherit" ? "inherit" : "custom"} disabled={busy}
           options={[{ value: "inherit", label: _t("inherit") }, { value: "custom", label: _t("custom") }]}
           onValueChange={(v) => patch({ proxyId: v === "inherit" ? "inherit" : "default" })} />
-        {s.proxyId !== "inherit" && <NetworkProxySelect machine={nodeId} value={s.proxyId} onChange={(proxyId) => patch({ proxyId })} />}
+        {s.proxyId !== "inherit" && <NetworkProxySelect machine={nodeId} value={s.proxyId} disabled={busy} onChange={(proxyId) => patch({ proxyId })} />}
       </div>
       {s.proxyId !== "inherit" && s.proxyId !== "direct" && (
         <label className="flex items-center justify-between gap-2">
           <span>{_t("noProxy")}</span>
-          <Input className="max-w-xs" value={s.noProxy} placeholder="localhost,127.0.0.1" onChange={(e) => patch({ noProxy: e.target.value })} />
+          <Input className="max-w-xs" value={s.noProxy} disabled={busy} placeholder="localhost,127.0.0.1" onChange={(e) => patch({ noProxy: e.target.value })} />
         </label>
       )}
       <div className="flex items-center justify-between">
         <span>{_t("environment")}</span>
-        <Button type="button" size="sm" variant="outline" onClick={() => patch({
+        <Button type="button" size="sm" variant="outline" disabled={busy} onClick={() => patch({
           variables: [...s.variables, create(TerminalEnvVariableSchema, { name: "", value: "" })],
         })}>{_t("add")}</Button>
       </div>
       {s.variables.map((v, i) => (
         <div className="flex items-center gap-2" key={i}>
-          <Input aria-label={_t("variable")} placeholder={_t("variable")} value={v.name} readOnly={v.value === undefined}
+          <Input aria-label={_t("variable")} placeholder={_t("variable")} value={v.name} disabled={busy} readOnly={v.value === undefined}
             onChange={(e) => patch({ variables: s.variables.map((a, j) => i === j ? { ...a, name: e.target.value } : a) })} />
-          <Input aria-label={_t("value")} type="password" autoComplete="new-password" value={v.value ?? ""}
+          <Input aria-label={_t("value")} type="password" autoComplete="new-password" value={v.value ?? ""} disabled={busy}
             placeholder={v.value === undefined ? _t("savedValue") : _t("value")}
             onChange={(e) => patch({ variables: s.variables.map((a, j) => i === j ? { ...a, value: e.target.value } : a) })} />
-          <Button type="button" size="sm" variant="ghost" onClick={() => patch({ variables: s.variables.filter((_, j) => i !== j) })}>{_t("remove")}</Button>
+          <Button type="button" size="sm" variant="ghost" disabled={busy} onClick={() => patch({ variables: s.variables.filter((_, j) => i !== j) })}>{_t("remove")}</Button>
         </div>
       ))}
       <div className="flex items-center gap-3">
-        <Button type="button" size="sm" onClick={() => void save()}>{_t("save")}</Button>
+        <Button type="button" size="sm" disabled={busy} onClick={() => void save()}>{_t("save")}</Button>
         {error ? <span role="alert" className="text-destructive">{error}</span> : <span role="status">{status}</span>}
       </div>
-    </fieldset>
+    </div>
   )
 }
