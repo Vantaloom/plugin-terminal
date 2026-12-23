@@ -576,7 +576,7 @@ function TerminalTabSurface({
         )}
       />
       {!ready && (
-        <div className="pointer-events-none absolute inset-0 grid place-items-center text-muted-foreground ui-text-code">
+        <div className="pointer-events-none absolute inset-0 grid place-items-center text-label text-muted-foreground">
           {labels.loading}
         </div>
       )}
