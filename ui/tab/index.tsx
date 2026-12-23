@@ -65,6 +65,8 @@ export function apply(ctx: Context): void {
     icon: <SquareTerminalIcon />,
     order: 10,
     singleton: false,
+    // 换版本后由下面的归属同步按还开着的终端重新开。
+    reopensItself: true,
     keywords: t(NS, "keywords"),
     wrapLauncherRow: ({ groupId, open, row }) => (
       <TerminalLauncherRowMenu groupId={groupId} openTab={open} row={row} />
