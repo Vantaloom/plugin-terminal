@@ -60,8 +60,7 @@ export function apply(ctx: Context): void {
   ctx.ui.defineSeam<NewTerminalMenuProps>(TERMINAL_STATION_SEAMS.newMenu, DefaultNewTerminalMenu)
   ctx.shell.registerRailItem({
     id: "terminals",
-    label: t(NS, "title"),
-    i18nNs: NS,
+    label: () => t(NS, "title"),
     section: "primary",
     order: 40,
     icon: ({ active }) => <RailTerminalGlyph active={active} />,
@@ -75,7 +74,7 @@ export function apply(ctx: Context): void {
   ctx.ui.contribute<FileNodeActionEntry>(FILE_NODE_ACTIONS, {
     id: "terminal-station.open-here",
     order: 40,
-    label: t(NS, "action.openHere"),
+    label: () => t(NS, "action.openHere"),
     icon: SquareTerminalIcon,
     run: (target) => {
       const dir = target.isFolder ? target.path : parentOf(target.path)

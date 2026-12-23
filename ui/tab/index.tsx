@@ -61,8 +61,7 @@ export function apply(ctx: Context): void {
 
   ctx.tabs.registerKind({
     id: "terminal",
-    title: t(NS, "title"),
-    i18nNs: NS,
+    title: () => t(NS, "title"),
     icon: <SquareTerminalIcon />,
     order: 10,
     singleton: false,
@@ -130,8 +129,7 @@ export function apply(ctx: Context): void {
   )
   ctx.tabs.registerKind({
     id: "command",
-    title: t(NS, "command.label"),
-    i18nNs: NS,
+    title: () => t(NS, "command.label"),
     icon: <TerminalIcon />,
     order: 11,
     launcher: false,

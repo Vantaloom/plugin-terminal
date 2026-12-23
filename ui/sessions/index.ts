@@ -21,7 +21,7 @@ export function apply(ctx: Context): void {
   const page: SettingsPageEntry = {
     id: "terminal-sessions",
     group: "extensions", order: 65, mode: "scroll", scope: "machine",
-    label: t(NS, "preferences"), icon: SquareTerminalIcon,
+    label: () => t(NS, "preferences"), icon: SquareTerminalIcon,
     render: () => createElement(TerminalSettings),
   }
   ctx.ui.contribute<SettingsPageEntry>(settingsPagesList(SETTINGS_DIALOG_IDS.extensions), page)
