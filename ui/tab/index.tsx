@@ -33,7 +33,7 @@ import { MESSAGES, NS } from "./i18n"
 export const inject = ["ui", "tabs", "terminalSessions"]
 
 export function apply(ctx: Context): void {
-  ctx.effect(() => registerMessages(NS, MESSAGES, "builtin.terminal-sessions"))
+  ctx.effect(() => registerMessages(NS, MESSAGES))
   ctx.effect(() => () => resetTerminalTabOwners(), "tab-terminal.owners")
   ctx.ui.contribute(DROP_TARGETS, terminalSplitDropTarget(ctx))
   ctx.ui.contribute<KeybindingEntry>(KEYBINDINGS, {

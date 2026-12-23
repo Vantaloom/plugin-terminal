@@ -39,7 +39,7 @@ function parentOf(path: string): string {
 export const inject = ["ui", "shell", "tabs", "terminalSessions", "conversations", "uiState", "machines"]
 
 export function apply(ctx: Context): void {
-  ctx.effect(() => registerMessages(NS, MESSAGES, "builtin.terminal-sessions"))
+  ctx.effect(() => registerMessages(NS, MESSAGES))
   ctx.effect(() => () => clearSplits(), "terminal-station.splits")
   // 文件夹与归属：后端界面状态 builtin.terminal-station / org（L73）。
   ctx.effect(() => attachTerminalOrgState(ctx.uiState.use(TERMINAL_STATION_UI_STATE)), "terminal-station.org-state")

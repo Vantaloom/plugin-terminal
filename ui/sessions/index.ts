@@ -16,7 +16,7 @@ export const inject = ["ui", "shell", "workspaceFiles", "backend", "machines"]
 export const provides = [TERMINAL_SESSIONS_SERVICE]
 
 export function apply(ctx: Context): void {
-  ctx.effect(() => registerMessages(NS, MESSAGES, "builtin.terminal-sessions"))
+  ctx.effect(() => registerMessages(NS, MESSAGES))
   new TerminalSessionsServiceImpl(ctx)
   const page: SettingsPageEntry = {
     id: "terminal-sessions",

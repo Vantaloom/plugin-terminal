@@ -8,6 +8,13 @@
   "category": "workspace",
   "summary": "在左栏和右侧标签页里开终端",
   "description": "在左栏和右侧标签页里开终端，可以分屏。关掉窗口或更新时终端继续运行。智能体在这里运行命令，也能操作分给它的终端。",
+  "translations": {
+    "en": {
+      "name": "Terminals",
+      "summary": "Open terminals in the left rail and in tabs on the right",
+      "description": "Opens terminals in the left rail and in tabs on the right, with split panes. They keep running when you close the window or update. Agents run commands here and can use the terminals given to them."
+    }
+  },
   "permissions": [
     "filesystem",
     "network",
