@@ -1,3 +1,4 @@
+import { decodeSplit } from "../split-tree"
 import type { TabInstance } from "@vantaloom/workbench-kernel"
 
 import type { TerminalSession, TerminalSessionsService } from "../sessions/api"
@@ -41,7 +42,7 @@ export function sessionIdOf(tab: TabInstance): string | undefined {
 export function splitTreeOf(tab: TabInstance): SplitTreeNode | null {
   const raw = tab.params?.splitTree as SplitTreeNode | undefined
   if (raw && typeof raw === "object" && "kind" in raw) {
-    return raw
+    return decodeSplit(raw)
   }
   const single = sessionIdOf(tab)
   return single ? { kind: "leaf", sessionId: single } : null

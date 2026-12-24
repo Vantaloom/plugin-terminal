@@ -25,7 +25,7 @@ import { type NewTerminalMenuProps, TERMINAL_STATION_SEAMS } from "./extension-p
 import { DefaultNewTerminalMenu } from "./new-menu"
 import { TerminalsInnerPanel } from "./panel"
 import { TerminalStage } from "./stage"
-import { attachTerminalOrgState, clearSplits, pruneSplits } from "./store"
+import { attachTerminalOrgState, attachSplits, pruneSplits } from "./store"
 import { TERMINAL_ROUTE_PREFIX, terminalRoute } from "./terminals"
 import { TERMINAL_STATION_UI_STATE } from "./ui-state"
 import { MESSAGES, NS } from "./i18n"
@@ -40,7 +40,7 @@ export const inject = ["ui", "shell", "tabs", "terminalSessions", "conversations
 
 export function apply(ctx: Context): void {
   ctx.effect(() => registerMessages(NS, MESSAGES))
-  ctx.effect(() => () => clearSplits(), "terminal-station.splits")
+  ctx.effect(() => attachSplits(ctx.uiState.use(TERMINAL_STATION_UI_STATE)), "terminal-station.splits")
   // 文件夹与归属：后端界面状态 builtin.terminal-station / org（L73）。
   ctx.effect(() => attachTerminalOrgState(ctx.uiState.use(TERMINAL_STATION_UI_STATE)), "terminal-station.org-state")
   ctx.effect(() => () => closeTerminalStationDialogs(), "terminal-station.dialogs")

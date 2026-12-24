@@ -1,3 +1,4 @@
+import { useUiState, decodeStringList } from "@vantaloom/plugin-sdk/plugins/settings/api"
 import * as React from "react"
 import {
   CircleStopIcon,
@@ -75,9 +76,9 @@ export function TerminalsInnerPanel() {
   const viewConfig = React.useMemo(() => buildTerminalViewConfig(_t), [_t])
   const [view, setView] = useSavedView(viewConfig)
   const currentId = terminalIdOf(shell.currentRoute)
-  const [collapsedSplits, setCollapsedSplits] = React.useState<ReadonlySet<string>>(() => new Set())
+  const [collapsedSplits, setCollapsedSplits] = useExpansion("collapsedSplits")
   // 「智能体终端」默认展开（和用户文件夹一样可以收起）。
-  const [openFolders, setOpenFolders] = React.useState<ReadonlySet<string>>(() => new Set([AGENT_TERMINALS_FOLDER_ID]))
+  const [openFolders, setOpenFolders] = useExpansion("folders", [AGENT_TERMINALS_FOLDER_ID])
 
   const sortedFolders = React.useMemo(
     () =>
@@ -119,7 +120,7 @@ export function TerminalsInnerPanel() {
       else next.add(id)
       return next
     })
-  }, [])
+  }, [setOpenFolders])
 
   const { openSessionInTabs, handleUnitSidebarDrop, handleFolderSidebarDrop } = useTerminalStationDnd({
     terminals,
@@ -419,4 +420,13 @@ export function TerminalsInnerPanel() {
       </ContextMenu>
     </div>
   )
+}
+
+const expansion = { namespace: "builtin.terminal-station.expansion", backendOnly: true }
+function useExpansion(key: string, initial: readonly string[] = []) {
+  const [ids, change] = useUiState(expansion, key, raw => raw === undefined ? initial : decodeStringList(raw))
+  const set = React.useCallback<React.Dispatch<React.SetStateAction<ReadonlySet<string>>>>(next => {
+    change(current => [...(typeof next === "function" ? next(new Set(current)) : next)])
+  }, [change])
+  return [React.useMemo(() => new Set(ids), [ids]), set] as const
 }

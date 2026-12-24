@@ -61,6 +61,8 @@ export function apply(ctx: Context): void {
 
   ctx.tabs.registerKind({
     id: "terminal",
+    persistParams: ["sessionId", "splitTree"],
+    resourceIds: tabSessionIdsOf,
     title: () => t(NS, "title"),
     icon: <SquareTerminalIcon />,
     order: 10,
@@ -131,6 +133,7 @@ export function apply(ctx: Context): void {
   )
   ctx.tabs.registerKind({
     id: "command",
+    persistParams: [],
     title: () => t(NS, "command.label"),
     icon: <TerminalIcon />,
     order: 11,

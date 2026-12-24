@@ -4,6 +4,7 @@ import * as React from "react"
 
 import { useUiState } from "@vantaloom/plugin-sdk/plugins/settings/api"
 import {
+  decodeSplit,
   buildRowSplitTree,
   listSplitSessionIds,
   pruneSplitTree,
@@ -47,8 +48,33 @@ function normalizeSplit(id: string, root: SplitTreeNode | null): TerminalSplit |
   return { id, root, members }
 }
 
-function setSplits(next: ReadonlyArray<TerminalSplit | null>): void {
+let saveSplits: (() => void) | undefined
+
+export function attachSplits(handle: import("@vantaloom/plugin-sdk/plugins/settings/contract").UiStateHandle) {
+  let last: unknown
+  const restore = () => {
+    const raw = handle.synced() ? handle.get("splits") : undefined
+    if (last === raw) return
+    last = raw
+    setSplits(Array.isArray(raw) ? raw.flatMap(entry => typeof entry?.id === "string" ?
+      [normalizeSplit(entry.id, decodeSplit(entry.root))] : []) : [], false)
+  }
+  restore()
+  const unsubscribe = handle.subscribe(restore)
+  saveSplits = () => {
+    const rows = splits.map(({ id, root }) => ({ id, root }))
+    void handle.update("splits", () => rows)
+  }
+  return () => {
+    unsubscribe()
+    saveSplits = undefined
+    setSplits([], false)
+  }
+}
+
+function setSplits(next: ReadonlyArray<TerminalSplit | null>, save = true): void {
   splits = next.filter((s): s is TerminalSplit => Boolean(s && s.members.length >= 2))
+  if (save) saveSplits?.()
   for (const listener of splitListeners) listener()
 }
 
@@ -83,7 +109,7 @@ export function splitWithSessions(
   if (!anchorSplit) {
     const baseRoot: SplitTreeNode = { kind: "leaf", sessionId: anchorId }
     const nextRoot = splitTreeAtLeaf(baseRoot, anchorId, cleanAdded, side, SPLIT_MAX)
-    const created = normalizeSplit(`split-${++counter}`, nextRoot)
+    const created = normalizeSplit(`split-${Date.now()}-${++counter}`, nextRoot)
     // 新建分屏组时继承 anchor 原本所在的文件夹与排序权重
     if (created) {
       const anchorPlace = currentOrg().placements[anchorId]

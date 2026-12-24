@@ -21,10 +21,23 @@ export type SplitTreeNode =
       second: SplitTreeNode
     }
 
+/** 分屏来自持久化记录，限制深度并丢弃失效分支。 */
+export function decodeSplit(raw: unknown, depth = 0): SplitTreeNode | null {
+  if (depth > 12 || !raw || typeof raw !== "object") return null
+  const node = raw as SplitTreeNode
+  if (node.kind === "leaf") return typeof node.sessionId === "string" ? { kind: "leaf", sessionId: node.sessionId } : null
+  if (node.kind !== "branch" || typeof node.id !== "string") return null
+  const first = decodeSplit(node.first, depth + 1)
+  const second = decodeSplit(node.second, depth + 1)
+  if (!first || !second) return first ?? second
+  return { kind: "branch", id: node.id, first, second, direction: node.direction === "col" ? "col" : "row",
+    ratio: node.ratio >= 0.15 && node.ratio <= 0.85 ? node.ratio : 0.5 }
+}
+
 let branchSeq = 0
 function nextBranchId(): string {
   branchSeq += 1
-  return `sb-${branchSeq}`
+  return `sb-${Date.now()}-${branchSeq}`
 }
 
 /** 按树的中序遍历返回所有叶子 sessionId（无重复）。 */

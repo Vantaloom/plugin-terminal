@@ -14,6 +14,7 @@ import { toast } from "@vantaloom/ui/components/sonner"
 import { copyTextToClipboard } from "@vantaloom/ui/lib/clipboard"
 import type { TabRenderProps } from "@vantaloom/workbench-kernel"
 
+import { useConversation } from "@vantaloom/plugin-sdk/plugins/conversation-data/api"
 import { ShellCommandText } from "@vantaloom/plugin-sdk/plugins/conversation-flow/api"
 import { TabHeader, TabHeaderButton, TabHeaderLead, TabHeaderSpacer } from "@vantaloom/plugin-sdk/shared/tab-header"
 import { t, useT } from "@vantaloom/plugin-sdk/shared/i18n"
@@ -25,9 +26,14 @@ export function commandTabTitle(params?: Readonly<Record<string, unknown>>): str
   return first ? t(NS, "command.withFirst", { first }) : t(NS, "command.label")
 }
 
-export function CommandTabView({ tab }: TabRenderProps) {
+export function CommandTabView({ tab, groupId }: TabRenderProps) {
   const _t = useT(NS)
-  const params = tab.params ?? {}
+  const { events } = useConversation(groupId)
+  const event = tab.params?.command === undefined ? events.find(item => item.id === tab.key) : undefined
+  const params = event ? {
+    command: event.shellMeta?.command ?? event.title, output: event.detail,
+    cwd: event.shellMeta?.cwd, exitCode: event.shellMeta?.exitCode,
+  } : tab.params ?? {}
   const command = typeof params.command === "string" ? params.command : ""
   const output = typeof params.output === "string" ? params.output : ""
   const cwd = typeof params.cwd === "string" ? params.cwd : ""
