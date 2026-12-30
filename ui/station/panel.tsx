@@ -407,7 +407,7 @@ export function TerminalsInnerPanel() {
             )}
           </div>
         </ContextMenuTrigger>
-        <ContextMenuContent className={MENU_CONTENT_CLASS}>
+        <ContextMenuContent menuTarget={{ kind: "terminal.panel" }} className={MENU_CONTENT_CLASS}>
           <ContextMenuItem onSelect={() => openTerminal({})}>
             <PlusIcon />
             {_t("action.newTerminal")}

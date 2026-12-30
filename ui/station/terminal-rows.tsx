@@ -142,7 +142,7 @@ export function TerminalRow({
           </button>
         </ContextMenuTrigger>
       </Hint>
-      <ContextMenuContent className={MENU_CONTENT_CLASS}>
+      <ContextMenuContent menuTarget={{ kind: "terminal.session", id: session.id, scope: folderId }} className={MENU_CONTENT_CLASS}>
         <ContextMenuItem onSelect={onOpen}>
           <SquareTerminalIcon />
           {_t("action.openTerminal")}
@@ -284,7 +284,7 @@ export function SplitRow({
           </button>
         </ContextMenuTrigger>
       </Hint>
-      <ContextMenuContent className={MENU_CONTENT_CLASS}>
+      <ContextMenuContent menuTarget={{ kind: "terminal.split", id: splitId, scope: folderId }} className={MENU_CONTENT_CLASS}>
         <ContextMenuItem onSelect={onToggle}>
           <Columns2Icon />
           {open ? _t("split.collapse") : _t("split.expand")}

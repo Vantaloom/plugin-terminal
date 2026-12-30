@@ -363,7 +363,7 @@ export function TerminalPane({
             </div>
           </TabHeader>
         </ContextMenuTrigger>
-        <ContextMenuContent className="min-w-44">
+        <ContextMenuContent menuTarget={{ kind: "terminal.pane", id: session.id }} className="min-w-44">
           <ContextMenuItem onSelect={() => window.setTimeout(() => setRenaming(true), 0)}>
             <PencilIcon />
             {_t("action.rename")}</ContextMenuItem>
