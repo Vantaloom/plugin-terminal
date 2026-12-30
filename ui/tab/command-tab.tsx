@@ -64,7 +64,7 @@ export function CommandTabView({ tab, groupId }: TabRenderProps) {
             </TabHeaderButton>
           </TabHeader>
         </ContextMenuTrigger>
-        <ContextMenuContent className="min-w-44">
+        <ContextMenuContent menuTarget={{ kind: "terminal.command", id: tab.id, scope: groupId }} className="min-w-44">
           <ContextMenuItem
             disabled={!command}
             onSelect={() =>
