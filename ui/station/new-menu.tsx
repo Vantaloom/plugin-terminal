@@ -1,5 +1,5 @@
 // 「新建终端」菜单：一个加号按钮点开的下拉（左栏标题行），和分屏里「新终端」的子菜单——内容都是缝 newMenu。
-// 默认内容：能用的终端，一项一种（不问开在哪：自己 cd 过去）。能连别的机器时先选机器，离线的灰着。
+// 默认内容：能用的终端，一项一种（不问开在哪：自己 cd 过去）。只列本机和可访问的远端。
 
 import * as React from "react"
 import { CircleAlertIcon, Settings2Icon, PlusIcon, SquareTerminalIcon } from "lucide-react"
@@ -28,13 +28,13 @@ import { NS } from "./i18n"
 
 /** 缝 newMenu 的默认实现。 */
 export function DefaultNewTerminalMenu({ open }: NewTerminalMenuProps) {
-  const machines = useMachines()
+  const machines = useMachines().filter((machine) => machine.isSelf || machine.online)
   const multiMachine = useMachineConnectPage() !== undefined
   if (!multiMachine) return <ShellItems open={open} />
   return machines.map((machine) => (
     <DropdownMenuSub key={machine.id}>
       <Hint label={machine.role || undefined} side="left" sideOffset={8}>
-        <DropdownMenuSubTrigger disabled={!machine.online}>
+        <DropdownMenuSubTrigger>
           <MachineMenuLabel machine={machine} />
         </DropdownMenuSubTrigger>
       </Hint>
