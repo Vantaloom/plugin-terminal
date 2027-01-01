@@ -18,7 +18,6 @@ import (
 	"vantaloom.dev/proto/gen/vantaloom/plugins/agent_processes/v1/agent_processesv1connect"
 	"vantaloom.dev/proto/gen/vantaloom/resources/v1/resourcesv1connect"
 	"vantaloom.dev/sdk/go/plugin"
-	"vantaloom.dev/sdk/go/transport"
 )
 
 func main() {
@@ -56,12 +55,12 @@ func main() {
 				}
 			}
 		})
-		capPath, capHandler := harnessv1connect.NewHarnessCapabilityServiceHandler(capSvc, transport.DefaultHandlerOptions()...)
+		capPath, capHandler := harnessv1connect.NewHarnessCapabilityServiceHandler(capSvc, env.HandlerOptions()...)
 		mux.Handle(capPath, capHandler)
-		procPath, procHandler := agent_processesv1connect.NewAgentProcessServiceHandler(service.NewAgentProcessHandler(capSvc), transport.DefaultHandlerOptions()...)
+		procPath, procHandler := agent_processesv1connect.NewAgentProcessServiceHandler(service.NewAgentProcessHandler(capSvc), env.HandlerOptions()...)
 		mux.Handle(procPath, procHandler)
 		// Process ownership (L50 / L51): reached through the `resources.processes.terminal` capability.
-		ownerPath, ownerHandler := resourcesv1connect.NewProcessOwnerServiceHandler(service.NewProcessOwner(capSvc, gw), transport.DefaultHandlerOptions()...)
+		ownerPath, ownerHandler := resourcesv1connect.NewProcessOwnerServiceHandler(service.NewProcessOwner(capSvc, gw), env.HandlerOptions()...)
 		mux.Handle(ownerPath, ownerHandler)
 		mux.Handle("/", gw)
 		return nil
