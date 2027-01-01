@@ -20,7 +20,6 @@ import (
 	pty "vantaloom.dev/proto/gen/vantaloom/pty/v1"
 	pc "vantaloom.dev/proto/gen/vantaloom/pty/v1/ptyv1connect"
 	"vantaloom.dev/sdk/go/config"
-	"vantaloom.dev/sdk/go/transport"
 )
 
 const terminalScope = "builtin.terminal-sessions"
@@ -43,7 +42,7 @@ type TerminalPreferences struct {
 func (c *CapabilityHandler) RegisterPreferences(mux *http.ServeMux, gw *Gateway) {
 	p := &TerminalPreferences{vault: config.NewRemoteVault(c.env.VaultClient(), nil), proxy: npc.NewNetworkProxyServiceClient(c.env.CapabilityClient("network.proxy"), c.env.KernelURL)}
 	c.preferences = p
-	opts := transport.DefaultHandlerOptions()
+	opts := c.env.HandlerOptions()
 	path, h := pc.NewTerminalPreferencesServiceHandler(p, opts...)
 	mux.Handle(path, h)
 	// Overwrite any launch environment supplied by an external caller. Forward only
